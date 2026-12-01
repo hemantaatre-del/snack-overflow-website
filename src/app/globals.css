@@ -1,0 +1,22 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+
+:root { --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif; --font-body: 'Nunito Sans', system-ui, sans-serif; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-body text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-extrabold leading-tight tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-leaf; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-green { @apply btn bg-leaf text-white hover:bg-leaf-dark; }
+  .btn-ghost { @apply btn border-2 border-ink/15 bg-white/60 text-ink hover:border-ink/40; }
+  .input { @apply w-full rounded-xl border border-ink/20 bg-white px-3 py-2 text-sm placeholder:text-ink/40; }
+  .label { @apply mb-1 block text-xs font-bold text-ink/70; }
+  .card { @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/5; }
+}
+@keyframes bagrise { from { opacity: 0; transform: translateY(28px) rotate(var(--r, 0deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); } }
+.bag-in { animation: bagrise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
